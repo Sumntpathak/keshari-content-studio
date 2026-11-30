@@ -1,0 +1,21 @@
+{
+  "name": "keshari-reel-graphics",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Keshari Eco Solar & Architect — Remotion overlay graphics for the site reel",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:alpha": "remotion render KeshariReelGraphics out/keshari-graphics-alpha.mov --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le",
+    "render:webm": "remotion render KeshariReelGraphics out/keshari-graphics-alpha.webm --codec=vp9 --image-format=png --pixel-format=yuva420p",
+    "render:preview": "remotion render KeshariReelPreview out/keshari-graphics-preview.mp4"
+  },
+  "dependencies": {
+    "@fontsource/khand": "^5.2.6",
+    "@fontsource/montserrat": "^5.2.6",
+    "@fontsource/noto-sans-devanagari": "^5.2.6",
+    "@remotion/cli": "^4.0.543",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.543"
+  }
+}

@@ -1,0 +1,41 @@
+import {continueRender, delayRender, staticFile} from 'remotion';
+
+// Full (non-subset) font files from Fontsource, served from /public
+const FACES: [string, string, number][] = [
+  ['NSDev', 'noto-sans-devanagari-devanagari-600-normal.woff2', 600],
+  ['NSDev', 'noto-sans-devanagari-devanagari-700-normal.woff2', 700],
+  ['NSDev', 'noto-sans-devanagari-devanagari-800-normal.woff2', 800],
+  ['NSLat', 'noto-sans-devanagari-latin-600-normal.woff2', 600],
+  ['NSLat', 'noto-sans-devanagari-latin-700-normal.woff2', 700],
+  ['NSLat', 'noto-sans-devanagari-latin-800-normal.woff2', 800],
+  ['KhDev', 'khand-devanagari-600-normal.woff2', 600],
+  ['KhDev', 'khand-devanagari-700-normal.woff2', 700],
+  ['KhLat', 'khand-latin-600-normal.woff2', 600],
+  ['KhLat', 'khand-latin-700-normal.woff2', 700],
+  ['Mont', 'montserrat-latin-700-normal.woff2', 700],
+  ['Mont', 'montserrat-latin-800-normal.woff2', 800],
+  ['Mont', 'montserrat-latin-900-normal.woff2', 900],
+];
+
+let loaded = false;
+export const loadFonts = () => {
+  if (loaded || typeof document === 'undefined') return;
+  loaded = true;
+  const handle = delayRender('Loading fonts');
+  Promise.all(
+    FACES.map(([family, file, weight]) => {
+      const f = new FontFace(family, `url(${staticFile(file)}) format('woff2')`, {weight: String(weight)});
+      return f.load().then((ff) => document.fonts.add(ff));
+    })
+  )
+    .then(() => continueRender(handle))
+    .catch((e) => {
+      console.error(e);
+      continueRender(handle);
+    });
+};
+
+// Latin glyphs first, Devanagari next
+export const BODY = "NSLat, NSDev, sans-serif";
+export const HEAD = "KhLat, KhDev, NSDev, sans-serif";
+export const BRAND = "Mont, NSLat, sans-serif";
