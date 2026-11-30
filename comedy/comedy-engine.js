@@ -5,10 +5,10 @@ const CM_BRAND = 'KESHARI ECO SOLAR & ARCHITECT';
 const CM_TAGLINE = 'Save Energy | Save Money | Save Nature';
 const CM_THEME = 'हंसते-हंसते मिलेगी काम की जानकारी!';
 const CM_SERVICES = [
-  ['🏠', 'मकान का नक्शा – 2D / 3D'], ['🏗️', 'फ्रंट एलिवेशन डिज़ाइन'],
-  ['🏛️', 'भवन अनुज्ञा / नक्शा पास'], ['📋', 'AVN व भवन स्वीकृतियाँ'],
-  ['🌾', 'डायवर्सन व नामांतरण'], ['📜', 'खसरा, B-1, नक्शा व त्रुटि सुधार'],
-  ['☀️', 'रूफटॉप सोलर – PM सूर्य घर'], ['🔌', 'ऑन/ऑफ-ग्रिड व नेट मीटरिंग']
+  ['home', 'मकान का नक्शा – 2D / 3D'], ['elev', 'फ्रंट एलिवेशन डिज़ाइन'],
+  ['bank', 'भवन अनुज्ञा / नक्शा पास'], ['list', 'AVN व भवन स्वीकृतियाँ'],
+  ['wheat', 'डायवर्सन व नामांतरण'], ['doc', 'खसरा, B-1, नक्शा व त्रुटि सुधार'],
+  ['sun', 'रूफटॉप सोलर – PM सूर्य घर'], ['plug', 'ऑन/ऑफ-ग्रिड व नेट मीटरिंग']
 ];
 
 function cmSave() { try { localStorage.setItem(CM_KEY, JSON.stringify({ edits: CS.edits, id: CS.id })); } catch (e) {} }
@@ -34,17 +34,18 @@ function cmEdit(fn) {
 function cmSlides(sc) { return [{ t: 'cover' }, ...sc.slides, { t: 'end' }]; }
 function cmCat(sc) { return CM_CATS[sc.cat]; }
 
-/* ---------- slide parts ---------- */
+/* ---------- slide parts (बिना इमोजी – सभी आइकन/पात्र SVG कोड से) ---------- */
 const CM_EMAIL = 'keshariecosolararchitect@gmail.com';
+const CM_GOLD = '#c8861d';
 function cmExpertAv(size) {
   return `<div class="cm-av e" style="width:${size}px;height:${size}px;background-image:url(${founderSrc()});background-size:${S.face.z}%;background-position:${S.face.x}% ${S.face.y}%"></div>`;
 }
 function cmCustAv(sc, size) {
-  return `<div class="cm-av c" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.62)}px;line-height:1">${esc(sc.av)}</div>`;
+  return `<div class="cm-av c" style="width:${size}px;height:${size}px">${cmChar(sc.av, size - 10)}</div>`;
 }
-function cmFrame(sc, idx, total, inner, last) {
+function cmFrame(sc, idx, total, inner) {
   const c = cmCat(sc);
-  const fc = FONT_CLASSES[S.font] || 'font-kh';
+  const fc = FONT_CLASSES[S.font] || 'font-ns';
   return `
   <div class="cm-slide ${fc}" style="--kc:${c.c2};--c1:${c.c1};--c2:${c.c2};--tint:${c.tint}">
     <div class="cm-dots"></div>
@@ -61,33 +62,37 @@ function cmFrame(sc, idx, total, inner, last) {
       <div class="cm-footer-in">
         <div class="cm-ft-id">${cmExpertAv(92)}<div><b>इंजी. प्रिंस केशरी</b><small>केशरी इको सोलर &amp; आर्किटेक्ट</small><em>AUTHORISED SALES PARTNER</em></div></div>
         <div class="cm-ft-sep"></div>
-        <div class="cm-ft-ct"><div class="ph">7898387061 | 9111875277</div><div class="em">${CM_EMAIL}</div><div class="ad">वाड्रफनगर, बलरामपुर, छत्तीसगढ़</div></div>
+        <div class="cm-ft-ct"><div class="ph">7898387061 | 9111875277</div>
+          <div class="em">${cmIc('mail', 22, '#f5b94a')}<span>${CM_EMAIL}</span></div>
+          <div class="ad">${cmIc('pin', 22, '#f5b94a')}<span>वाड्रफनगर, बलरामपुर, छत्तीसगढ़</span></div></div>
       </div>
     </div>
   </div>`;
 }
-const cmKick = (sc, idx, total, label) => {
+const cmKick = (sc, idx, total, icon, label) => {
   const c = cmCat(sc);
-  return `<div class="cm-kick" style="--kc:${c.c2}"><div class="k">${label || `${c.icon} कॉमेडी • ${esc(c.name)}`}</div><div class="cm-page">${idx + 1}/${total}</div></div>`;
+  return `<div class="cm-kick" style="--kc:${c.c2}"><div class="k">${cmIc(icon || c.ic, 34, c.c2, 2.2)}<span>${label || `कॉमेडी • ${esc(c.name)}`}</span></div><div class="cm-page">${idx + 1}/${total}</div></div>`;
 };
 
 function cmCover(sc, idx, total) {
+  const m = Math.max(sc.h1.length, sc.h2.length);
+  const fs = m <= 16 ? 100 : m <= 21 ? 88 : m <= 26 ? 74 : 64;
   return `
     ${cmKick(sc, idx, total)}
-    <div class="cm-title" style="font-size:${(() => { const m = Math.max(sc.h1.length, sc.h2.length); return m <= 16 ? 104 : m <= 21 ? 90 : m <= 26 ? 76 : 66; })()}px"><span class="t1">${esc(sc.h1)}</span><span class="t2">${esc(sc.h2)}</span></div>
+    <div class="cm-title" style="font-size:${fs}px"><span class="t1">${esc(sc.h1)}</span><span class="t2">${esc(sc.h2)}</span></div>
     <div class="cm-rule"></div>
     <div class="cm-faceoff">
-      <div class="col">${cmCustAv(sc, 330)}<span class="cm-name">${esc(sc.who)}</span></div>
-      <div class="cm-vs">💬</div>
-      <div class="col">${cmExpertAv(330)}<span class="cm-name">इंजी. केशरी</span></div>
+      <div class="col">${cmCustAv(sc, 320)}<span class="cm-name">${esc(sc.who)}</span></div>
+      <div class="cm-vs">${cmIc('chat', 84, CM_GOLD, 1.6)}</div>
+      <div class="col">${cmExpertAv(320)}<span class="cm-name">इंजी. केशरी</span></div>
     </div>
-    <div class="cm-sit">🎬 ${esc(sc.sit)}</div>`;
+    <div class="cm-sit"><div class="lb">${cmIc('clap', 30, CM_GOLD, 2.2)}<span>आज का सीन</span></div>${esc(sc.sit)}</div>`;
 }
 function cmChat(sc, s, idx, total) {
   const tot = (s.lines || []).reduce((a, l) => a + (l[1] || '').length, 0);
-  const fs = tot <= 120 ? 56 : tot <= 170 ? 50 : tot <= 210 ? 45 : 41;
+  const fs = tot <= 120 ? 52 : tot <= 170 ? 47 : tot <= 210 ? 43 : 40;
   const rows = (s.lines || []).map(([w, t]) => {
-    if (w === 'n') return `<div class="cm-nar">🔊 ${esc(t)}</div>`;
+    if (w === 'n') return `<div class="cm-nar">${esc(t)}</div>`;
     const cust = w === 'c';
     const who = cust
       ? `<div class="cm-who">${cmCustAv(sc, 148)}<span class="cm-name">${esc(sc.who.split(' ')[0])}</span></div>`
@@ -96,34 +101,35 @@ function cmChat(sc, s, idx, total) {
   }).join('');
   return `
     ${cmKick(sc, idx, total)}
-    <div class="cm-capRow"><div class="cm-cap">${esc(s.cap || '')}</div><div class="cm-react">${esc(s.react || '😂')}</div></div>
+    <div class="cm-capRow"><div class="cm-cap">${esc(s.cap || '')}</div><div class="cm-react">${cmReact(s.react || 'laugh', 116)}</div></div>
     <div class="cm-chat">${rows}</div>`;
 }
 function cmInfo(sc, s, idx, total) {
   const n = (s.pts || []).length, tot = (s.pts || []).join('').length;
-  const fs = n >= 5 || tot > 170 ? 37 : 43, pad = n >= 5 ? 11 : 18;
-  const pts = (s.pts || []).map((p, i) => `<div class="cm-pt" style="font-size:${fs}px;padding:${pad}px 24px"><i>${i + 1}</i><div>${esc(p)}</div></div>`).join('');
+  const fs = n >= 5 || tot > 170 ? 36 : 41, pad = n >= 5 ? 12 : 20;
+  const pts = (s.pts || []).map((p, i) => `<div class="cm-pt" style="font-size:${fs}px;padding:${pad}px 26px"><i>${i + 1}</i><div>${esc(p)}</div></div>`).join('');
   return `
-    ${cmKick(sc, idx, total, '💡 काम की जानकारी')}
+    ${cmKick(sc, idx, total, 'bulb', 'काम की जानकारी')}
     <div class="cm-info-title">${esc(s.title)}</div>
     <div class="cm-pts">${pts}</div>
-    <div class="cm-tipRow">${cmExpertAv(116)}<div class="cm-tip">${esc(s.tip || CM_TIPS[sc.cat])}</div></div>
+    <div class="cm-tipRow">${cmExpertAv(104)}<div class="cm-tip">${esc(s.tip || CM_TIPS[sc.cat])}</div></div>
     ${s.note ? `<div class="cm-note">${esc(s.note)}</div>` : ''}`;
 }
 function cmEnd(sc, idx, total) {
+  const ic = (n, bg) => `<i style="background:${bg}">${cmIc(n, 38, '#fff', 2.2)}</i>`;
   return `
-    ${cmKick(sc, idx, total, '📞 संपर्क करें')}
+    ${cmKick(sc, idx, total, 'phone', 'संपर्क करें')}
     <div class="cm-end-h">सवाल हो तो<span>सीधे पूछें!</span></div>
     <div class="cm-ph-row">
       <div class="cm-ph-col">
-        <div class="cm-ph"><i>📞</i>7898387061</div>
-        <div class="cm-ph wa"><i>💬</i>9111875277</div>
+        <div class="cm-ph">${ic('phone', CM_GOLD)}7898387061</div>
+        <div class="cm-ph">${ic('wa', '#16a34a')}9111875277</div>
       </div>
-      ${cmExpertAv(230)}
+      ${cmExpertAv(200)}
     </div>
-    <div class="cm-tagpill">🌿 ${CM_TAGLINE}</div>
-    <div class="cm-svc-h">★ हमारी सेवाएँ ★</div>
-    <div class="cm-svc">${CM_SERVICES.map(([i, t]) => `<div><em>${i}</em><span>${esc(t)}</span></div>`).join('')}</div>`;
+    <div class="cm-tagpill">${cmIc('leaf', 34, '#f5b94a', 2)}<span>${CM_TAGLINE}</span></div>
+    <div class="cm-svc-h">${cmIc('star', 24, CM_GOLD, 2)}<span>हमारी सेवाएँ</span>${cmIc('star', 24, CM_GOLD, 2)}</div>
+    <div class="cm-svc">${CM_SERVICES.map(([i, t]) => `<div>${cmIc(i, 38, CM_NAVY, 1.9)}<span>${esc(t)}</span></div>`).join('')}</div>`;
 }
 function cmRenderSlide(sc, i) {
   const slides = cmSlides(sc);
@@ -134,39 +140,35 @@ function cmRenderSlide(sc, i) {
   else if (s.t === 'chat') inner = cmChat(sc, s, i, n);
   else if (s.t === 'info') inner = cmInfo(sc, s, i, n);
   else inner = cmEnd(sc, i, n);
-  return cmFrame(sc, i, slides.length, inner, s.t === 'end');
+  return cmFrame(sc, i, slides.length, inner);
 }
 
 /* ---------- caption / video script ---------- */
 function cmCaption(sc) {
   const info = sc.slides.find(s => s.t === 'info');
   const c = cmCat(sc);
-  const L = [
-    `😂 ${sc.h1} ${sc.h2}`, '',
-    sc.sit, '',
-    '👉 पूरी कहानी के लिए स्वाइप करें – हँसते-हँसते काम की जानकारी पाएँ!', ''
-  ];
+  const L = [`${sc.h1} ${sc.h2}`, '', sc.sit, '', 'पूरी कहानी के लिए स्वाइप करें – हँसते-हँसते काम की जानकारी पाएँ!', ''];
   if (info) {
-    L.push(`💡 ${info.title}`);
-    info.pts.forEach(p => L.push(`✅ ${p}`));
+    L.push(`काम की जानकारी: ${info.title}`);
+    info.pts.forEach(p => L.push(`• ${p}`));
     if (info.note) L.push(info.note);
     L.push('');
   }
   L.push(
-    `🏢 ${CM_BRAND}`, `🌿 ${CM_TAGLINE}`, '',
-    '🛠️ सेवाएँ: मकान नक्शा (2D/3D) • भवन अनुज्ञा/नक्शा पास • डायवर्सन-नामांतरण • खसरा/B-1/त्रुटि सुधार • रूफटॉप सोलर (PM सूर्य घर)', '',
-    '📞 7898387061 | 💬 WhatsApp: 9111875277',
-    '📍 वाड्रफनगर, जिला- बलरामपुर (छत्तीसगढ़)', '',
+    CM_BRAND, CM_TAGLINE, '',
+    'सेवाएँ: मकान नक्शा (2D/3D) • भवन अनुज्ञा/नक्शा पास • डायवर्सन-नामांतरण • खसरा/B-1/त्रुटि सुधार • रूफटॉप सोलर (PM सूर्य घर)', '',
+    'कॉल: 7898387061 | WhatsApp: 9111875277', `ईमेल: ${CM_EMAIL}`,
+    'वाड्रफनगर, जिला- बलरामपुर (छत्तीसगढ़)', '',
     `${c.tags} #KeshariEcoSolar #Balrampur #Wadrafnagar #Comedy #Reels`
   );
   return L.join('\n');
 }
 function cmVideoScript(sc) {
   const c = cmCat(sc);
-  const L = [`🎬 वीडियो/रील स्क्रिप्ट – ${sc.h1} ${sc.h2}`, `श्रेणी: ${c.name}`, `पात्र: ${sc.who} (ग्राहक)  |  इंजी. केशरी (सलाहकार)`, `सीन: ${sc.sit}`, ''];
+  const L = [`वीडियो/रील स्क्रिप्ट – ${sc.h1} ${sc.h2}`, `श्रेणी: ${c.name}`, `पात्र: ${sc.who} (ग्राहक)  |  इंजी. केशरी (सलाहकार)`, `सीन: ${sc.sit}`, ''];
   sc.slides.forEach((s, i) => {
     if (s.t === 'chat') {
-      L.push(`--- दृश्य ${i + 1} --- ${s.cap || ''}  [रिएक्शन: ${s.react || ''}]`);
+      L.push(`--- दृश्य ${i + 1} --- ${s.cap || ''}  [रिएक्शन: ${CM_REACTS[s.react] || s.react || ''}]`);
       s.lines.forEach(([w, t]) => L.push(`${w === 'c' ? sc.who : w === 'e' ? 'इंजी. केशरी' : '(आवाज़)'}: ${t}`));
     } else if (s.t === 'info') {
       L.push('', `--- काम की जानकारी --- ${s.title}`);
@@ -175,7 +177,7 @@ function cmVideoScript(sc) {
     }
     L.push('');
   });
-  L.push('--- अंतिम कार्ड ---', `${CM_BRAND} | ${CM_TAGLINE}`, 'संपर्क: 7898387061 | WhatsApp 9111875277 | वाड्रफनगर, बलरामपुर (छ.ग.)');
+  L.push('--- अंतिम कार्ड ---', `${CM_BRAND} | ${CM_TAGLINE}`, `संपर्क: 7898387061 | WhatsApp 9111875277 | ${CM_EMAIL} | वाड्रफनगर, बलरामपुर (छ.ग.)`);
   return L.join('\n');
 }
 
@@ -265,7 +267,7 @@ function cmFillPanel() {
   if (!CS.grid && s.t === 'chat') {
     slideEd = `
       <div class="fld"><label>सीन / स्टेज-डायरेक्शन</label><input type="text" id="cm_cap" value="${esc(s.cap)}"></div>
-      <div class="fld"><label>रिएक्शन इमोजी</label><input type="text" id="cm_react" value="${esc(s.react)}"></div>
+      <div class="fld"><label>रिएक्शन (चेहरा / आइकन)</label><select id="cm_react">${Object.entries(CM_REACTS).map(([k, v]) => `<option value="${k}"${k === s.react ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
       <div class="fld"><label>संवाद (c = ग्राहक, e = इंजी. केशरी, n = आवाज़/नैरेटर)</label><textarea id="cm_lines" rows="8">${esc(cmLinesToText(s.lines))}</textarea></div>`;
   } else if (!CS.grid && s.t === 'info') {
     slideEd = `
@@ -282,7 +284,7 @@ function cmFillPanel() {
     <div class="fld"><label>हेडलाइन (रंगीन)</label><input type="text" id="cm_h2" value="${esc(sc.h2)}"></div>
     <div class="row2">
       <div class="fld"><label>ग्राहक का नाम</label><input type="text" id="cm_who" value="${esc(sc.who)}"></div>
-      <div class="fld"><label>ग्राहक अवतार</label><input type="text" id="cm_av" value="${esc(sc.av)}"></div>
+      <div class="fld"><label>ग्राहक पात्र</label><select id="cm_av">${Object.entries(CM_CHARS).map(([k, v]) => `<option value="${k}"${k === sc.av ? ' selected' : ''}>${v.n}</option>`).join('')}</select></div>
     </div>
     <div class="fld"><label>सीन का परिचय (कवर)</label><textarea id="cm_sit" rows="3">${esc(sc.sit)}</textarea></div>
     <div class="grp"><div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:8px">✏️ स्लाइड ${CS.grid ? '—' : CS.slide + 1} का एडिट</div>${slideEd}</div>
@@ -300,7 +302,7 @@ function cmFillPanel() {
       <button class="btn" id="cm_reset" type="button" style="flex:1;justify-content:center">बदलाव हटाएं</button>
       <button class="btn" id="cm_vscript" type="button" style="flex:1;justify-content:center">🎬 स्क्रिप्ट TXT</button>
     </div>`;
-  const live = (id, fn) => { const n = p.querySelector('#' + id); if (n) n.oninput = ev => { cmEdit(sc2 => fn(sc2, ev.target.value)); cmRefresh(); }; };
+  const live = (id, fn) => { const n = p.querySelector('#' + id); if (n) n.oninput = n.onchange = ev => { cmEdit(sc2 => fn(sc2, ev.target.value)); cmRefresh(); }; };
   live('cm_h1', (x, v) => { x.h1 = v; }); live('cm_h2', (x, v) => { x.h2 = v; });
   live('cm_who', (x, v) => { x.who = v; }); live('cm_av', (x, v) => { x.av = v; });
   live('cm_sit', (x, v) => { x.sit = v; });
@@ -409,7 +411,7 @@ function cmSetMode(m) {
   lab('#btnDlPost', on ? 'सभी PNGs' : 'तीनों PNGs'); lab('#btnDlAllZip', on ? 'ZIP' : 'दैनिक ZIP');
   const tabBtn = document.querySelector(`.left-tab-btn[data-tab="${on ? 'comedy' : 'calendar'}"]`);
   if (tabBtn) tabBtn.click();
-  if (on && S.font === 'rz') { S.font = 'kh'; try { buildFontChips(); } catch (e) {} }
+  if (on && S.font === 'rz') { S.font = 'ns'; try { buildFontChips(); } catch (e) {} }
   if (on) { cmBuildList(); cmSyncTabs(); renderComedyCanvas(); }
   else { S.slideIdx = 0; $$('.slide-tab').forEach(b => b.classList.toggle('active', b.dataset.slide == '0')); renderAll(); }
   try { localStorage.setItem('kes.mode', m); } catch (e) {}

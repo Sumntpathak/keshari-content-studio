@@ -4,7 +4,7 @@ import re, pathlib
 root = pathlib.Path(__file__).parent
 html = (root / 'index.html').read_text(encoding='utf8')
 css = (root / 'comedy/comedy.css').read_text(encoding='utf8')
-js = (root / 'comedy/comedy-content.js').read_text(encoding='utf8') + '\n' + (root / 'comedy/comedy-engine.js').read_text(encoding='utf8')
+js = (root / 'comedy/comedy-content.js').read_text(encoding='utf8') + '\n' + (root / 'comedy/comedy-art.js').read_text(encoding='utf8') + '\n' + (root / 'comedy/comedy-engine.js').read_text(encoding='utf8')
 
 def inject(html, start, end, body, anchor):
     block = f'{start}\n{body}\n{end}'
