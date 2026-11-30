@@ -35,6 +35,7 @@ function cmSlides(sc) { return [{ t: 'cover' }, ...sc.slides, { t: 'end' }]; }
 function cmCat(sc) { return CM_CATS[sc.cat]; }
 
 /* ---------- slide parts ---------- */
+const CM_EMAIL = 'keshariecosolararchitect@gmail.com';
 function cmExpertAv(size) {
   return `<div class="cm-av e" style="width:${size}px;height:${size}px;background-image:url(${founderSrc()});background-size:${S.face.z}%;background-position:${S.face.x}% ${S.face.y}%"></div>`;
 }
@@ -43,86 +44,96 @@ function cmCustAv(sc, size) {
 }
 function cmFrame(sc, idx, total, inner, last) {
   const c = cmCat(sc);
-  const fc = FONT_CLASSES[S.font] || 'font-rz';
+  const fc = FONT_CLASSES[S.font] || 'font-kh';
   return `
-  <div class="cm-slide ${fc}" style="--c1:${c.c1};--c2:${c.c2};--tint:${c.tint}">
+  <div class="cm-slide ${fc}" style="--kc:${c.c2};--c1:${c.c1};--c2:${c.c2};--tint:${c.tint}">
     <div class="cm-dots"></div>
-    <div class="cm-frame">
-      <div class="cm-top">
+    <div class="cm-top">
+      <div class="cm-top-in">
         <img class="cm-logo" src="${A.klogo}" alt="Keshari">
-        <div class="cm-brand">${CM_BRAND.replace(' & ', ' &amp; ')}<small>${c.icon} ${esc(c.name)}</small></div>
-        <div class="cm-page">${idx + 1}/${total}</div>
+        <div class="cm-prov"><div class="lbl">WAAREE<br>SOLAR PROVIDER</div><div class="sep"></div><img src="${A.wlogo}" alt="Waaree"></div>
       </div>
-      <div class="cm-body">${inner}</div>
-      <div class="cm-bottom">
-        <div class="cm-theme">😂 ${CM_THEME}</div>
-        ${last ? '<div class="cm-swipe">📞 अभी संपर्क करें</div>' : '<div class="cm-swipe">स्वाइप करें ➡️</div>'}
+      <div class="cm-rainbow"></div>
+    </div>
+    <div class="cm-body">${inner}</div>
+    <div class="cm-footer">
+      <div class="cm-rainbow"></div>
+      <div class="cm-footer-in">
+        <div class="cm-ft-id">${cmExpertAv(92)}<div><b>इंजी. प्रिंस केशरी</b><small>केशरी इको सोलर &amp; आर्किटेक्ट</small><em>AUTHORISED SALES PARTNER</em></div></div>
+        <div class="cm-ft-sep"></div>
+        <div class="cm-ft-ct"><div class="ph">7898387061 | 9111875277</div><div class="em">${CM_EMAIL}</div><div class="ad">वाड्रफनगर, बलरामपुर, छत्तीसगढ़</div></div>
       </div>
     </div>
   </div>`;
 }
-
-function cmCover(sc) {
+const cmKick = (sc, idx, total, label) => {
   const c = cmCat(sc);
+  return `<div class="cm-kick" style="--kc:${c.c2}"><div class="k">${label || `${c.icon} कॉमेडी • ${esc(c.name)}`}</div><div class="cm-page">${idx + 1}/${total}</div></div>`;
+};
+
+function cmCover(sc, idx, total) {
   return `
-    <div class="cm-tag">😂 कॉमेडी + ज्ञान &nbsp;|&nbsp; ${c.icon} ${esc(c.name)}</div>
-    <div class="cm-title"><span class="t1">${esc(sc.h1)}</span><span class="t2">${esc(sc.h2)}</span></div>
+    ${cmKick(sc, idx, total)}
+    <div class="cm-title" style="font-size:${(() => { const m = Math.max(sc.h1.length, sc.h2.length); return m <= 16 ? 104 : m <= 21 ? 90 : m <= 26 ? 76 : 66; })()}px"><span class="t1">${esc(sc.h1)}</span><span class="t2">${esc(sc.h2)}</span></div>
+    <div class="cm-rule"></div>
     <div class="cm-faceoff">
-      <div class="col">${cmCustAv(sc, 310)}<span class="cm-name">${esc(sc.who)}</span></div>
+      <div class="col">${cmCustAv(sc, 330)}<span class="cm-name">${esc(sc.who)}</span></div>
       <div class="cm-vs">💬</div>
-      <div class="col">${cmExpertAv(310)}<span class="cm-name">इंजी. केशरी</span></div>
+      <div class="col">${cmExpertAv(330)}<span class="cm-name">इंजी. केशरी</span></div>
     </div>
     <div class="cm-sit">🎬 ${esc(sc.sit)}</div>`;
 }
-function cmChat(sc, s) {
+function cmChat(sc, s, idx, total) {
   const tot = (s.lines || []).reduce((a, l) => a + (l[1] || '').length, 0);
-  const fs = tot <= 120 ? 58 : tot <= 170 ? 52 : tot <= 210 ? 47 : 43;
+  const fs = tot <= 120 ? 56 : tot <= 170 ? 50 : tot <= 210 ? 45 : 41;
   const rows = (s.lines || []).map(([w, t]) => {
     if (w === 'n') return `<div class="cm-nar">🔊 ${esc(t)}</div>`;
     const cust = w === 'c';
     const who = cust
-      ? `<div class="cm-who">${cmCustAv(sc, 150)}<span class="cm-name">${esc(sc.who.split(' ')[0])}</span></div>`
-      : `<div class="cm-who">${cmExpertAv(150)}<span class="cm-name">इंजी. केशरी</span></div>`;
+      ? `<div class="cm-who">${cmCustAv(sc, 148)}<span class="cm-name">${esc(sc.who.split(' ')[0])}</span></div>`
+      : `<div class="cm-who">${cmExpertAv(148)}<span class="cm-name">इंजी. केशरी</span></div>`;
     return `<div class="cm-row ${cust ? 'c' : 'e'}">${who}<div class="cm-bub" style="font-size:${fs}px">${esc(t)}</div></div>`;
   }).join('');
   return `
+    ${cmKick(sc, idx, total)}
     <div class="cm-capRow"><div class="cm-cap">${esc(s.cap || '')}</div><div class="cm-react">${esc(s.react || '😂')}</div></div>
     <div class="cm-chat">${rows}</div>`;
 }
-function cmInfo(sc, s) {
-  const c = cmCat(sc);
+function cmInfo(sc, s, idx, total) {
   const n = (s.pts || []).length, tot = (s.pts || []).join('').length;
-  const fs = n >= 5 || tot > 170 ? 37 : 44, pad = n >= 5 ? 12 : 20;
+  const fs = n >= 5 || tot > 170 ? 37 : 43, pad = n >= 5 ? 11 : 18;
   const pts = (s.pts || []).map((p, i) => `<div class="cm-pt" style="font-size:${fs}px;padding:${pad}px 24px"><i>${i + 1}</i><div>${esc(p)}</div></div>`).join('');
   return `
-    <div class="cm-info-h"><div class="cm-info-chip">💡 काम की जानकारी</div></div>
+    ${cmKick(sc, idx, total, '💡 काम की जानकारी')}
     <div class="cm-info-title">${esc(s.title)}</div>
     <div class="cm-pts">${pts}</div>
-    <div class="cm-tipRow">${cmExpertAv(120)}<div class="cm-tip">${esc(s.tip || CM_TIPS[sc.cat])}</div></div>
+    <div class="cm-tipRow">${cmExpertAv(116)}<div class="cm-tip">${esc(s.tip || CM_TIPS[sc.cat])}</div></div>
     ${s.note ? `<div class="cm-note">${esc(s.note)}</div>` : ''}`;
 }
-function cmEnd(sc) {
+function cmEnd(sc, idx, total) {
   return `
-    <div class="cm-end-logos"><img class="k" src="${A.klogo}" alt="Keshari"><div class="sep"></div><img class="w" src="${A.wlogo}" alt="Waaree"></div>
-    <div class="cm-end-name">KESHARI ECO SOLAR<span>&amp; ARCHITECT</span></div>
-    <div class="cm-end-tag">🌿 ${CM_TAGLINE}</div>
-    <div class="cm-svc-h">★ हमारी सेवाएँ ★</div>
-    <div class="cm-svc">${CM_SERVICES.map(([i, t]) => `<div><em>${i}</em><span>${esc(t)}</span></div>`).join('')}</div>
-    <div class="cm-contacts">
-      <div><small>📞 कॉल करें</small><b>7898387061</b></div>
-      <div><small>💬 WhatsApp</small><b>9111875277</b></div>
+    ${cmKick(sc, idx, total, '📞 संपर्क करें')}
+    <div class="cm-end-h">सवाल हो तो<span>सीधे पूछें!</span></div>
+    <div class="cm-ph-row">
+      <div class="cm-ph-col">
+        <div class="cm-ph"><i>📞</i>7898387061</div>
+        <div class="cm-ph wa"><i>💬</i>9111875277</div>
+      </div>
+      ${cmExpertAv(230)}
     </div>
-    <div class="cm-addr">📍 मुख्य मार्ग, वाड्रफनगर, जिला- बलरामपुर (छ.ग.)<br>सेवा क्षेत्र: वाड्रफनगर • बलरामपुर • रामानुजगंज • अंबिकापुर • सूरजपुर</div>
-    <div class="cm-founder">${cmExpertAv(84)}<div><b>इंजी. प्रिंस केशरी</b><span>Authorised Waaree Solar Partner</span></div></div>`;
+    <div class="cm-tagpill">🌿 ${CM_TAGLINE}</div>
+    <div class="cm-svc-h">★ हमारी सेवाएँ ★</div>
+    <div class="cm-svc">${CM_SERVICES.map(([i, t]) => `<div><em>${i}</em><span>${esc(t)}</span></div>`).join('')}</div>`;
 }
 function cmRenderSlide(sc, i) {
   const slides = cmSlides(sc);
   const s = slides[i];
   let inner = '';
-  if (s.t === 'cover') inner = cmCover(sc);
-  else if (s.t === 'chat') inner = cmChat(sc, s);
-  else if (s.t === 'info') inner = cmInfo(sc, s);
-  else inner = cmEnd(sc);
+  const n = slides.length;
+  if (s.t === 'cover') inner = cmCover(sc, i, n);
+  else if (s.t === 'chat') inner = cmChat(sc, s, i, n);
+  else if (s.t === 'info') inner = cmInfo(sc, s, i, n);
+  else inner = cmEnd(sc, i, n);
   return cmFrame(sc, i, slides.length, inner, s.t === 'end');
 }
 
@@ -398,6 +409,7 @@ function cmSetMode(m) {
   lab('#btnDlPost', on ? 'सभी PNGs' : 'तीनों PNGs'); lab('#btnDlAllZip', on ? 'ZIP' : 'दैनिक ZIP');
   const tabBtn = document.querySelector(`.left-tab-btn[data-tab="${on ? 'comedy' : 'calendar'}"]`);
   if (tabBtn) tabBtn.click();
+  if (on && S.font === 'rz') { S.font = 'kh'; try { buildFontChips(); } catch (e) {} }
   if (on) { cmBuildList(); cmSyncTabs(); renderComedyCanvas(); }
   else { S.slideIdx = 0; $$('.slide-tab').forEach(b => b.classList.toggle('active', b.dataset.slide == '0')); renderAll(); }
   try { localStorage.setItem('kes.mode', m); } catch (e) {}
