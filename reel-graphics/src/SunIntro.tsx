@@ -65,10 +65,10 @@ const Canvas: React.FC = () => {
 };
 
 /* ---------- type: carrier word reveal + cut-the-curve whip ---------- */
-type W = {t: string; at: number};
+export type W = {t: string; at: number};
 const TAIL = [360, 120, 60, 25, 12];
 
-const Line: React.FC<{words: W[]; font: string; size: number; color?: string; glow?: string}> = ({words, font, size, color = CREAM, glow}) => {
+export const Line: React.FC<{words: W[]; font: string; size: number; color?: string; glow?: string}> = ({words, font, size, color = CREAM, glow}) => {
   const frame = useCurrentFrame();
   return (
     <div style={{display: 'flex', justifyContent: 'center', columnGap: '0.26em', fontFamily: font, fontSize: size, lineHeight: 1.32, color,
@@ -87,7 +87,7 @@ const Line: React.FC<{words: W[]; font: string; size: number; color?: string; gl
 };
 
 /** A beat enters from below with blur and leaves upward with blur — same direction, velocity matched at the cut. */
-const Beat: React.FC<{from: number; out: number; top: number; children: React.ReactNode}> = ({from, out, top, children}) => {
+export const Beat: React.FC<{from: number; out: number; top: number; children: React.ReactNode}> = ({from, out, top, children}) => {
   const frame = useCurrentFrame();
   if (frame < from - 1 || frame > out + 11) return null;
   const inK = interpolate(frame, [from, from + 26], [0, 1], {...clamp, easing: p2out});
@@ -118,8 +118,11 @@ const Hero: React.FC<{from: number; drop: number; out: number}> = ({from, drop, 
   );
 };
 
-export const SunIntro: React.FC = () => (
-  <AbsoluteFill>
+export const SunIntro: React.FC<{leaveAt?: number}> = ({leaveAt = 9999}) => {
+  const frame = useCurrentFrame();
+  const ex = interpolate(frame, [leaveAt, leaveAt + 10], [0, 1], {...clamp, easing: p2in});
+  return (
+  <AbsoluteFill style={{opacity: 1 - ex, translate: `0 ${-ex * 150}px`, filter: ex > 0 ? `blur(${ex * 30}px)` : undefined}}>
     <Canvas />
     {/* 1 · whisper before the music starts */}
     <Beat from={18} out={72} top={600}>
@@ -142,4 +145,5 @@ export const SunIntro: React.FC = () => (
     {/* 5 · hero, held to the cut */}
     <Hero from={200} drop={223} out={244} />
   </AbsoluteFill>
-);
+  );
+};
