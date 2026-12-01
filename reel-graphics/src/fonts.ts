@@ -15,6 +15,11 @@ const FACES: [string, string, number][] = [
   ['Mont', 'montserrat-latin-700-normal.woff2', 700],
   ['Mont', 'montserrat-latin-800-normal.woff2', 800],
   ['Mont', 'montserrat-latin-900-normal.woff2', 900],
+  ['Fraun', 'fraunces-latin-400-normal.woff2', 400],
+  ['Fraun', 'fraunces-latin-600-normal.woff2', 600],
+  ['FraunI', 'fraunces-latin-400-italic.woff2', 400],
+  ['TiroLat', 'tiro-devanagari-hindi-latin-400-normal.woff2', 400],
+  ['Tiro', 'tiro-devanagari-hindi-devanagari-400-normal.woff2', 400],
 ];
 
 let loaded = false;
@@ -39,3 +44,7 @@ export const loadFonts = () => {
 export const BODY = "NSLat, NSDev, sans-serif";
 export const HEAD = "KhLat, KhDev, NSDev, sans-serif";
 export const BRAND = "Mont, NSLat, sans-serif";
+// Serif display faces for the "editorial" (Claude-ad style) scenes
+export const SERIF = "Fraun, Tiro, serif";
+export const SERIF_HI = "TiroLat, Tiro, serif";
+export const SERIF_IT = "FraunI, Fraun, serif";
