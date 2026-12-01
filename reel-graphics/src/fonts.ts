@@ -20,6 +20,13 @@ const FACES: [string, string, number][] = [
   ['FraunI', 'fraunces-latin-400-italic.woff2', 400],
   ['TiroLat', 'tiro-devanagari-hindi-latin-400-normal.woff2', 400],
   ['Tiro', 'tiro-devanagari-hindi-devanagari-400-normal.woff2', 400],
+  ['Amita', 'amita-devanagari-700-normal.woff2', 700],
+  ['Rozha', 'rozha-one-devanagari-400-normal.woff2', 400],
+  ['Kalam', 'kalam-devanagari-700-normal.woff2', 700],
+  ['Eczar', 'eczar-devanagari-600-normal.woff2', 600],
+  ['Instr', 'instrument-serif-latin-400-normal.woff2', 400],
+  ['InstrI', 'instrument-serif-latin-400-italic.woff2', 400],
+  ['CormI', 'cormorant-garamond-latin-500-italic.woff2', 500],
 ];
 
 let loaded = false;
@@ -48,3 +55,11 @@ export const BRAND = "Mont, NSLat, sans-serif";
 export const SERIF = "Fraun, Tiro, serif";
 export const SERIF_HI = "TiroLat, Tiro, serif";
 export const SERIF_IT = "FraunI, Fraun, serif";
+// Per-beat families (lyric-video style: every beat a different face)
+export const F_CALLI = "Amita, serif";       // calligraphic, soft opener
+export const F_DISPLAY = "Rozha, serif";     // heavy editorial serif
+export const F_HAND = "Kalam, cursive";      // handwritten, warm
+export const F_ECZAR = "Eczar, serif";       // sharp modern serif
+export const F_INSTR = "Instr, serif";       // Instrument Serif wordmark
+export const F_INSTR_I = "InstrI, serif";
+export const F_CORM_I = "CormI, serif";      // Cormorant Garamond italic
